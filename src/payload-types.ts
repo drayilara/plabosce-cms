@@ -13,16 +13,34 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    modules: Module;
+    stations: Station;
+    'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
+  };
+  collectionsJoins: {};
+  collectionsSelect: {
+    users: UsersSelect<false> | UsersSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
+    modules: ModulesSelect<false> | ModulesSelect<true>;
+    stations: StationsSelect<false> | StationsSelect<true>;
+    'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
+    'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
+    'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
     defaultIDType: string;
   };
   globals: {};
+  globalsSelect: {};
   locale: null;
   user: User & {
     collection: 'users';
+  };
+  jobs: {
+    tasks: unknown;
+    workflows: unknown;
   };
 }
 export interface UserAuthOperations {
@@ -81,6 +99,103 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "modules".
+ */
+export interface Module {
+  id: string;
+  name: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stations".
+ */
+export interface Station {
+  id: string;
+  stationId: string;
+  stationName: string;
+  metadata: {
+    module: string | Module;
+    instructions: {
+      whereYouAre: string;
+      whoThePatientIs: string;
+      additionalInformation?: string | null;
+      specialNote?: string | null;
+      whatYouMustDo: string;
+    };
+    diagnosis: string;
+    knowledge: string;
+    findings?: (string | null) | Media;
+    weighting?: {
+      ips?: number | null;
+      management?: number | null;
+      dataGathering?: number | null;
+    };
+    assessmentCriteria?: {
+      ips?:
+        | {
+            criterion?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+      dataGathering?:
+        | {
+            criterion?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+      management?:
+        | {
+            criterion?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+  };
+  simulationData: {
+    patientScript: string;
+    ideas?: string | null;
+    concerns?: string | null;
+    expectations?: string | null;
+    keyInformation: string;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-locked-documents".
+ */
+export interface PayloadLockedDocument {
+  id: string;
+  document?:
+    | ({
+        relationTo: 'users';
+        value: string | User;
+      } | null)
+    | ({
+        relationTo: 'media';
+        value: string | Media;
+      } | null)
+    | ({
+        relationTo: 'modules';
+        value: string | Module;
+      } | null)
+    | ({
+        relationTo: 'stations';
+        value: string | Station;
+      } | null);
+  globalSlug?: string | null;
+  user: {
+    relationTo: 'users';
+    value: string | User;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
@@ -112,6 +227,145 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "modules_select".
+ */
+export interface ModulesSelect<T extends boolean = true> {
+  name?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stations_select".
+ */
+export interface StationsSelect<T extends boolean = true> {
+  stationId?: T;
+  stationName?: T;
+  metadata?:
+    | T
+    | {
+        module?: T;
+        instructions?:
+          | T
+          | {
+              whereYouAre?: T;
+              whoThePatientIs?: T;
+              additionalInformation?: T;
+              specialNote?: T;
+              whatYouMustDo?: T;
+            };
+        diagnosis?: T;
+        knowledge?: T;
+        findings?: T;
+        weighting?:
+          | T
+          | {
+              ips?: T;
+              management?: T;
+              dataGathering?: T;
+            };
+        assessmentCriteria?:
+          | T
+          | {
+              ips?:
+                | T
+                | {
+                    criterion?: T;
+                    id?: T;
+                  };
+              dataGathering?:
+                | T
+                | {
+                    criterion?: T;
+                    id?: T;
+                  };
+              management?:
+                | T
+                | {
+                    criterion?: T;
+                    id?: T;
+                  };
+            };
+      };
+  simulationData?:
+    | T
+    | {
+        patientScript?: T;
+        ideas?: T;
+        concerns?: T;
+        expectations?: T;
+        keyInformation?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-locked-documents_select".
+ */
+export interface PayloadLockedDocumentsSelect<T extends boolean = true> {
+  document?: T;
+  globalSlug?: T;
+  user?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-preferences_select".
+ */
+export interface PayloadPreferencesSelect<T extends boolean = true> {
+  user?: T;
+  key?: T;
+  value?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-migrations_select".
+ */
+export interface PayloadMigrationsSelect<T extends boolean = true> {
+  name?: T;
+  batch?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
