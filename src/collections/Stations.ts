@@ -86,16 +86,6 @@ export const Stations = {
           label: 'Relevant findings e.g. lab results and images',
         },
         {
-          name: 'weighting', // ✅ Changed from 'Weighting' to 'weighting'
-          type: 'group',
-          label: 'Weighting',
-          fields: [
-            { name: 'ips', type: 'number', min: 0, max: 1, label: 'IPS' },
-            { name: 'management', type: 'number', min: 0, max: 1, label: 'Management' },
-            { name: 'dataGathering', type: 'number', min: 0, max: 1, label: 'Data Gathering' },
-          ],
-        },
-        {
           name: 'assessmentCriteria',
           type: 'group',
           label: 'Unique Assessment Criteria',
