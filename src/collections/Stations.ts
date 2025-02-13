@@ -116,9 +116,25 @@ export const Stations = {
             },
           ],
         },
+        {
+          name: 'veto',
+          field: 'Veto',
+          type: 'group',
+          fields: [
+            {
+              name: 'vetoCriteria',
+              type: 'text',
+              label: 'Veto Criteria',
+            },
+            {
+              name: 'maxVetoScore',
+              type: 'number',
+              label: 'Max veto score',
+            },
+          ],
+        },
       ],
     },
-    /* breakpoint */
     {
       name: 'simulationData',
       label: 'Simulation Data',

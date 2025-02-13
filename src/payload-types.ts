@@ -127,11 +127,6 @@ export interface Station {
     diagnosis: string;
     knowledge: string;
     findings?: (string | null) | Media;
-    weighting?: {
-      ips?: number | null;
-      management?: number | null;
-      dataGathering?: number | null;
-    };
     assessmentCriteria?: {
       ips?:
         | {
@@ -151,6 +146,10 @@ export interface Station {
             id?: string | null;
           }[]
         | null;
+    };
+    veto?: {
+      vetoCriteria?: string | null;
+      maxVetoScore?: number | null;
     };
   };
   simulationData: {
@@ -293,13 +292,6 @@ export interface StationsSelect<T extends boolean = true> {
         diagnosis?: T;
         knowledge?: T;
         findings?: T;
-        weighting?:
-          | T
-          | {
-              ips?: T;
-              management?: T;
-              dataGathering?: T;
-            };
         assessmentCriteria?:
           | T
           | {
@@ -321,6 +313,12 @@ export interface StationsSelect<T extends boolean = true> {
                     criterion?: T;
                     id?: T;
                   };
+            };
+        veto?:
+          | T
+          | {
+              vetoCriteria?: T;
+              maxVetoScore?: T;
             };
       };
   simulationData?:
