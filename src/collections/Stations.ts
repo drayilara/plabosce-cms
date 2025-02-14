@@ -79,11 +79,34 @@ export const Stations = {
           label: 'Relevant knowledge',
         },
         {
-          name: 'findings',
+          name: 'Images',
           type: 'upload',
           required: false,
           relationTo: 'media',
-          label: 'Relevant findings e.g. lab results and images',
+          label: 'Relevant images',
+        },
+        {
+          name: 'findings',
+          type: 'group',
+          label: 'Findings',
+          fields: [
+            {
+              name: 'labs',
+              type: 'array',
+              label: 'Labs',
+              minRows: 0,
+              maxRows: 1000,
+              fields: [{ name: 'lab', type: 'text', label: 'Lab' }],
+            },
+            {
+              name: 'exams',
+              type: 'array',
+              label: 'Exams',
+              minRows: 0,
+              maxRows: 1000,
+              fields: [{ name: 'exam', type: 'text', label: 'Exam' }],
+            },
+          ],
         },
         {
           name: 'assessmentCriteria',

@@ -126,7 +126,21 @@ export interface Station {
     };
     diagnosis: string;
     knowledge: string;
-    findings?: (string | null) | Media;
+    Images?: (string | null) | Media;
+    findings?: {
+      labs?:
+        | {
+            lab?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+      exams?:
+        | {
+            exam?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
     assessmentCriteria?: {
       ips?:
         | {
@@ -291,7 +305,23 @@ export interface StationsSelect<T extends boolean = true> {
             };
         diagnosis?: T;
         knowledge?: T;
-        findings?: T;
+        Images?: T;
+        findings?:
+          | T
+          | {
+              labs?:
+                | T
+                | {
+                    lab?: T;
+                    id?: T;
+                  };
+              exams?:
+                | T
+                | {
+                    exam?: T;
+                    id?: T;
+                  };
+            };
         assessmentCriteria?:
           | T
           | {
