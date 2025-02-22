@@ -82,7 +82,7 @@ export const Stations = {
           name: 'Images',
           type: 'upload',
           required: false,
-          relationTo: 'media',
+          relationTo: 'cms_media',
           label: 'Relevant images',
         },
         {

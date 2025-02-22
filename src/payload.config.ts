@@ -41,7 +41,7 @@ export default buildConfig({
     s3Storage({
       collections: {
         media: {
-          prefix: 'media',
+          prefix: 'cms_media',
         }
       },
       bucket: process.env.S3_BUCKET || '',
