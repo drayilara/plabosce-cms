@@ -140,6 +140,7 @@ export interface CmsUser {
 export interface CmsMedia {
   id: number;
   description: string;
+  prefix?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -317,6 +318,7 @@ export interface CmsUsersSelect<T extends boolean = true> {
  */
 export interface CmsMediaSelect<T extends boolean = true> {
   description?: T;
+  prefix?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

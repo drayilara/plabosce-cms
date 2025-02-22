@@ -1,6 +1,5 @@
 import type { CollectionConfig } from 'payload'
 
-
 export const Media: CollectionConfig = {
   slug: 'cms_media',
   access: {
@@ -13,5 +12,8 @@ export const Media: CollectionConfig = {
       required: true,
     },
   ],
-  upload: true,
+  upload: {
+    disableLocalStorage: true,
+    staticURL: process.env.S3_ENDPOINT!,
+  },
 }
