@@ -14,6 +14,7 @@ export const Media: CollectionConfig = {
   ],
   upload: {
     disableLocalStorage: true,
-    staticURL: process.env.S3_ENDPOINT!,
+    /* @ts-ignore */
+    staticURL: process.env.S3_ENDPOINT || '',
   },
 }
