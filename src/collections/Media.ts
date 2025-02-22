@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+
 export const Media: CollectionConfig = {
   slug: 'media',
   access: {
@@ -7,7 +8,7 @@ export const Media: CollectionConfig = {
   },
   fields: [
     {
-      name: 'alt',
+      name: 'description',
       type: 'text',
       required: true,
     },
