@@ -40,6 +40,7 @@ export default buildConfig({
   plugins: [
     s3Storage({
       collections: {
+        // @ts-ignore
         media: {
           prefix: 'cms_media',
         }
