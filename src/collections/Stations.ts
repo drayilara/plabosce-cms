@@ -119,7 +119,7 @@ export const Stations = {
               label: 'IPS Criteria',
               minRows: 0,
               maxRows: 10,
-              fields: [{ name: 'criterion', type: 'text', label: 'Criterion' }],
+              fields: [{ name: 'criterion', type: 'textarea', label: 'Criterion' }],
             },
             {
               name: 'dataGathering',
@@ -127,7 +127,7 @@ export const Stations = {
               label: 'Data Gathering Criteria',
               minRows: 0,
               maxRows: 10,
-              fields: [{ name: 'criterion', type: 'text', label: 'Criterion' }],
+              fields: [{ name: 'criterion', type: 'textarea', label: 'Criterion' }],
             },
             {
               name: 'management',
@@ -135,7 +135,7 @@ export const Stations = {
               label: 'Management Criteria',
               minRows: 0,
               maxRows: 10,
-              fields: [{ name: 'criterion', type: 'text', label: 'Criterion' }],
+              fields: [{ name: 'criterion', type: 'textarea', label: 'Criterion' }],
             },
           ],
         },
@@ -146,7 +146,7 @@ export const Stations = {
           fields: [
             {
               name: 'vetoCriteria',
-              type: 'text',
+              type: 'textarea',
               label: 'Veto Criteria',
             },
             {
